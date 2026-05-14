@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PayPal Payout Automation</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">PP</span>
+        <div>
+          <h1>PayPal Payout Automation</h1>
+          <p class="subtitle">
+            Send money to multiple email addresses in one batch &mdash; and
+            cancel any payment the recipient hasn&rsquo;t claimed yet.
+          </p>
+        </div>
+      </div>
+      <div class="env-pill" id="envPill">loading&hellip;</div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Create a payout batch</h2>
+        <div id="configWarning" class="warning hidden">
+          PayPal credentials are not configured. Copy
+          <code>.env.example</code> to <code>.env</code> and fill in your
+          PayPal client ID and secret.
+        </div>
+
+        <form id="payoutForm">
+          <div class="row">
+            <label>
+              Email subject
+              <input
+                name="emailSubject"
+                type="text"
+                placeholder="You have a payment"
+              />
+            </label>
+            <label>
+              Default currency
+              <select name="currency">
+                <option>USD</option>
+                <option>EUR</option>
+                <option>GBP</option>
+                <option>AUD</option>
+                <option>CAD</option>
+                <option>INR</option>
+                <option>JPY</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Message to recipients
+            <textarea
+              name="emailMessage"
+              rows="2"
+              placeholder="Thanks for your work!"
+            ></textarea>
+          </label>
+
+          <h3>Recipients</h3>
+          <div id="recipients" class="recipients"></div>
+          <div class="row-actions">
+            <button type="button" id="addRecipient" class="ghost">
+              + Add recipient
+            </button>
+            <button type="button" id="addBulk" class="ghost">
+              Paste many&hellip;
+            </button>
+          </div>
+
+          <button type="submit" class="primary" id="submitBtn">
+            Send payouts
+          </button>
+          <div id="formStatus" class="status"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>2. Batches</h2>
+          <button id="refreshAll" class="ghost">Refresh all</button>
+        </div>
+        <div id="batches" class="batches"></div>
+      </section>
+    </main>
+
+    <dialog id="bulkDialog">
+      <form method="dialog">
+        <h3>Paste recipients</h3>
+        <p class="muted">
+          One per line. Format: <code>email,amount[,currency]</code>
+        </p>
+        <textarea
+          id="bulkInput"
+          rows="10"
+          placeholder="alice@example.com,10.00,USD&#10;bob@example.com,25"
+        ></textarea>
+        <div class="row-actions">
+          <button value="cancel" class="ghost">Cancel</button>
+          <button value="ok" class="primary" id="bulkApply">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

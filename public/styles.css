@@ -1,0 +1,363 @@
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #0f1b3d;
+  --muted: #5b6478;
+  --border: #e3e7ef;
+  --primary: #0070ba;
+  --primary-dark: #003087;
+  --accent: #ffc439;
+  --danger: #c0392b;
+  --success: #1e8e3e;
+  --warning: #b35900;
+  --shadow: 0 2px 12px rgba(15, 27, 61, 0.06);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100%;
+}
+
+.topbar {
+  background: linear-gradient(135deg, #003087 0%, #0070ba 100%);
+  color: #fff;
+  padding: 22px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--primary-dark);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+.env-pill {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 960px;
+  margin: 28px auto;
+  padding: 0 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.card h2 {
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+.card-header h2 {
+  margin: 0;
+}
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--text);
+}
+textarea {
+  resize: vertical;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(0, 112, 186, 0.25);
+  border-color: var(--primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 12px;
+}
+
+.recipients {
+  display: grid;
+  gap: 8px;
+}
+.recipient {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 0.6fr 1.4fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.recipient input,
+.recipient select {
+  margin-top: 0;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+button.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+button.ghost:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+button.danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: rgba(192, 57, 43, 0.4);
+}
+button.danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+}
+button.icon {
+  padding: 8px 10px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+#submitBtn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 14px;
+  min-height: 20px;
+}
+.status.error {
+  color: var(--danger);
+}
+.status.success {
+  color: var(--success);
+}
+
+.warning {
+  background: #fff7e6;
+  border: 1px solid #f0c674;
+  color: var(--warning);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.warning code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.batch {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.batch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.batch-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+.batch-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.batch-actions {
+  display: flex;
+  gap: 8px;
+}
+
+table.items {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13px;
+}
+table.items th,
+table.items td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+table.items th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pill-PENDING,
+.pill-PROCESSING,
+.pill-UNCLAIMED {
+  background: #fff4d6;
+  color: #8a6100;
+}
+.pill-SUCCESS,
+.pill-CLAIMED {
+  background: #e2f3e8;
+  color: var(--success);
+}
+.pill-FAILED,
+.pill-DENIED,
+.pill-RETURNED,
+.pill-BLOCKED,
+.pill-REFUNDED,
+.pill-REVERSED {
+  background: #fde2de;
+  color: var(--danger);
+}
+.pill-CANCELED,
+.pill-CANCELLED {
+  background: #eceff4;
+  color: var(--muted);
+}
+
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 520px;
+  width: calc(100% - 40px);
+}
+dialog::backdrop {
+  background: rgba(15, 27, 61, 0.45);
+}
+dialog h3 {
+  margin-top: 0;
+}
+dialog textarea {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .recipient {
+    grid-template-columns: 1fr 1fr;
+  }
+  .recipient .note,
+  .recipient .remove {
+    grid-column: 1 / -1;
+  }
+}
