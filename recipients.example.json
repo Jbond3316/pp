@@ -1,0 +1,14 @@
+[
+  {
+    "email": "alice@example.com",
+    "amount": "10.50",
+    "note": "Referral reward",
+    "sender_item_id": "reward-alice-001"
+  },
+  {
+    "email": "bob@example.com",
+    "amount": "5.00",
+    "note": "Contest prize",
+    "sender_item_id": "reward-bob-001"
+  }
+]
