@@ -1,0 +1,17 @@
+{
+  "name": "paypal-payout-automation",
+  "version": "1.0.0",
+  "description": "Send PayPal payouts to multiple email addresses with the ability to cancel unclaimed payments.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
